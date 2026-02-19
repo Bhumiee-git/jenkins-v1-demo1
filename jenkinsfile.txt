@@ -1,0 +1,29 @@
+pipeline {
+    agent any
+    
+    // Task 2: Define Boolean parameter
+    parameters {
+        booleanParam(name: 'RUN_TEST', defaultValue: true, description: 'Check this to execute the test command')
+    }
+    
+    stages {
+        stage('Checkout') {
+            steps {
+                // Task 1: Checkout code from GitHub
+                checkout scm
+            }
+        }
+        stage('Conditional Test') {
+            steps {
+                script {
+                    // Task 3: If RUN_TEST is true, execute BAT command
+                    if (params.RUN_TEST) {
+                        bat "echo Running Test"
+                    } else {
+                        echo "Test skipped because RUN_TEST was false."
+                    }
+                }
+            }
+        }
+    }
+}
